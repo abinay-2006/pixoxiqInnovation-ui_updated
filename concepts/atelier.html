@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PIXOXIQ — The Product Atelier (Concept A)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F1EDE3;
+    --paper-2:#E9E4D7;
+    --paper-3:#DDD6C5;
+    --ink:#15160F;
+    --graphite:#1B1D18;
+    --graphite-2:#23261F;
+    --line:#CDC6B5;
+    --line-dark:#34372E;
+    --green:#6E9B1D;
+    --green-deep:#537515;
+    --green-bright:#98C93B;
+    --muted:#6C695E;
+    --muted-dark:#A6A79B;
+    --white:#F6F2E8;
+    --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --sans:"Manrope", "Inter", system-ui, sans-serif;
+    --body:"Inter", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --pad:clamp(1.25rem, 4.6vw, 4.5rem);
+    --max:1440px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  ::selection{background:var(--green);color:var(--paper)}
+  .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+  .mono{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+  .sans-label{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+
+  /* ---------- header ---------- */
+  .site-head{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--paper) 92%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:74px}
+  .brand{display:flex;align-items:center;gap:.85rem;min-width:0}
+  .brand img{height:30px;width:auto}
+  .brand .mono{color:var(--muted);padding-left:.9rem;border-left:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:clamp(1.1rem,2.4vw,2.4rem)}
+  .nav a{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#3C3E34;position:relative;padding:.4rem 0}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--green);transition:width .4s var(--ease)}
+  .nav a:hover::after,.nav a[aria-current="page"]::after{width:100%}
+  .head-cta{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .head-cta .dot{width:26px;height:26px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.35s var(--ease)}
+  .head-cta:hover .dot{background:var(--green);border-color:var(--green);color:var(--paper);transform:rotate(45deg)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center}
+  .menu-btn span{display:block;width:17px;height:1px;background:var(--ink);position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:17px;height:1px;background:var(--ink)}
+  .menu-btn span::before{top:-5px}.menu-btn span::after{top:5px}
+  .mobile-nav{display:none;border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav.open{display:block}
+  .mobile-nav a{display:flex;justify-content:space-between;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.7rem}
+  .mobile-nav a span{font-family:var(--mono);font-size:10px;color:var(--green-deep)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(3rem,7vw,6.5rem) 0}
+  .hero-top{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:1rem}
+  .hero-top .mono{color:var(--muted)}
+  .hero-top .status{display:inline-flex;align-items:center;gap:.55rem;color:var(--green-deep)}
+  .status i{width:5px;height:5px;background:var(--green);border-radius:50%;display:inline-block}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7.1fr) minmax(0,4.9fr);gap:clamp(2rem,5vw,5.5rem);align-items:start;padding-top:clamp(2.2rem,4.6vw,4.5rem)}
+  .hero-copy{min-width:0;padding-top:clamp(0rem,1.4vw,1.2rem)}
+  .hero-kicker{display:flex;align-items:center;gap:1rem;color:var(--muted)}
+  .hero-kicker .line{width:44px;height:1px;background:var(--green);display:inline-block}
+  h1.hero-title{
+    font-family:var(--serif);font-weight:400;margin:1.4rem 0 0;
+    font-size:clamp(3.5rem,7.5vw,7.4rem);line-height:.9;letter-spacing:-.035em;
+    text-wrap:balance;
+  }
+  h1.hero-title em{font-style:italic;color:var(--green-deep);display:inline-block}
+  .hero-sub{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem;margin-top:clamp(1.9rem,3.4vw,3rem);max-width:39rem}
+  .hero-sub p{margin:0;font-size:clamp(1rem,1.15vw,1.13rem);line-height:1.72;color:#41443A;max-width:45ch}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem 2rem}
+  .link-solid{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.45rem;transition:color .3s,border-color .3s}
+  .link-solid svg{transition:transform .4s var(--ease)}
+  .link-solid:hover{color:var(--green-deep);border-color:var(--green-deep)}
+  .link-solid:hover svg{transform:translate(3px,-3px)}
+  .link-quiet{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:.3rem;transition:.3s}
+  .link-quiet:hover{color:var(--ink);border-color:var(--line)}
+
+  .hero-figure{position:relative;min-width:0}
+  .mount{background:#FAF7EF;border:1px solid var(--line);padding:clamp(.55rem,1vw,.9rem);box-shadow:0 30px 60px -48px rgba(30,30,20,.55)}
+  .mount .ph{position:relative;overflow:hidden;background:#DAD5C7}
+  .mount .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+  .hero-figure:hover .mount .ph img{transform:scale(1.025)}
+  .hero-figure .mount .ph{aspect-ratio:4/5}
+  .figure-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;color:var(--muted)}
+  .figure-cap .right{text-align:right;color:var(--green-deep)}
+  .detail-card{
+    position:absolute;left:clamp(-2rem,-4vw,-3.5rem);bottom:clamp(1.4rem,4vw,3rem);
+    width:clamp(9rem,17vw,14rem);background:#FAF7EF;border:1px solid var(--line);
+    padding:.5rem;box-shadow:0 22px 40px -30px rgba(30,30,20,.6);
+  }
+  .detail-card img{aspect-ratio:1/1;object-fit:cover;width:100%}
+  .detail-card .mono{display:flex;justify-content:space-between;gap:.5rem;margin-top:.5rem;color:var(--muted)}
+  .hero-foot{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-top:1px solid var(--line);margin-top:clamp(2.8rem,5vw,5rem);padding-block:1.15rem;gap:1rem}
+  .hero-foot .cell{display:flex;gap:.7rem;align-items:baseline;min-width:0}
+  .hero-foot .cell + .cell{padding-left:clamp(.8rem,2vw,2rem);border-left:1px solid var(--line)}
+  .hero-foot strong{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+  .hero-foot span{color:var(--muted);font-size:12px;line-height:1.35}
+
+  /* ---------- section language ---------- */
+  section{position:relative}
+  .band{padding-block:clamp(4.5rem,9vw,8.5rem)}
+  .band--paper{background:var(--paper)}
+  .band--paper2{background:var(--paper-2)}
+  .band--dark{background:var(--graphite);color:var(--white)}
+  .band--dark .rule{background:var(--line-dark)}
+  .section-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-bottom:clamp(2.4rem,5vw,4.6rem)}
+  .section-head .index{display:flex;gap:.75rem;align-items:center;color:var(--muted)}
+  .band--dark .section-head .index{color:var(--muted-dark)}
+  .section-head .index b{font-family:var(--mono);font-weight:400;color:var(--green-deep);font-size:12px}
+  .band--dark .section-head .index b{color:var(--green-bright)}
+  .display{font-family:var(--serif);font-weight:400;margin:0;font-size:clamp(2.6rem,5.2vw,5.4rem);line-height:.97;letter-spacing:-.028em;text-wrap:balance}
+  .display em{font-style:italic;color:var(--green-deep)}
+  .band--dark .display em{color:var(--green-bright)}
+  .lede{font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.7;color:#44473C;max-width:54ch}
+  .band--dark .lede{color:#C9CCC0}
+  .fine{font-size:.88rem;line-height:1.7;color:var(--muted)}
+  .band--dark .fine{color:var(--muted-dark)}
+
+  /* ---------- atelier intro ---------- */
+  .atelier{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,7rem)}
+  .atelier-sticky{position:sticky;top:110px;align-self:start}
+  .atelier-sticky .display{font-size:clamp(2.7rem,4.4vw,4.7rem);margin-top:1.6rem}
+  .atelier-body{display:grid;gap:clamp(1.8rem,3vw,2.8rem);padding-top:.4rem}
+  .atelier-body .lede{max-width:50ch}
+  .atelier-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.8rem)}
+  .atelier-cols p{margin:0;font-size:.95rem;line-height:1.75;color:#4E5145}
+  .principles{border-top:1px solid var(--line);margin-top:.4rem}
+  .principle{display:grid;grid-template-columns:2.6rem 1fr;gap:1.2rem;padding:1.35rem 0;border-bottom:1px solid var(--line);align-items:start}
+  .principle b{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--green-deep);padding-top:.22rem}
+  .principle strong{display:block;font-family:var(--sans);font-size:1rem;letter-spacing:-.01em}
+  .principle span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.6}
+  .count-rail{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-top:clamp(2.5rem,5vw,4.5rem)}
+  .count-rail div{padding:1.4rem 0}
+  .count-rail div + div{border-left:1px solid var(--line);padding-left:clamp(1rem,3vw,2.5rem)}
+  .count-rail b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,3.2vw,3.1rem);line-height:1;color:var(--green-deep)}
+  .count-rail span{display:block;margin-top:.45rem;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--sans);font-weight:600}
+
+  /* ---------- objects ---------- */
+  .objects-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(2.4rem,4.6vw,4rem)}
+  .objects-intro .display{max-width:16ch}
+  .objects-intro .fine{max-width:28ch;text-align:right}
+  .object{display:grid;grid-template-columns:minmax(0,7.2fr) minmax(0,4.8fr);gap:clamp(1.8rem,4.5vw,5rem);align-items:center;padding-block:clamp(2.4rem,4.6vw,4.6rem);border-top:1px solid var(--line-dark)}
+  .object:nth-child(even) .object-media{order:2}
+  .object:nth-child(even) .object-copy{order:1}
+  .object-media{position:relative;overflow:hidden;background:#10120E}
+  .object-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10.5;transition:transform 1.6s var(--ease);filter:saturate(.86) contrast(1.03)}
+  .object:hover .object-media img{transform:scale(1.035)}
+  .object-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(10,11,8,.42));pointer-events:none}
+  .object-media .tag{position:absolute;left:1rem;bottom:.9rem;z-index:1;color:#E9E8DE;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+  .object-copy{min-width:0}
+  .object-num{display:flex;align-items:center;gap:1rem;color:var(--green-bright)}
+  .object-num .mono{color:#B9BDB0}
+  .object-num .line{height:1px;flex:1;background:var(--line-dark)}
+  .object-copy h3{font-family:var(--serif);font-weight:400;margin:1rem 0 0;font-size:clamp(2.2rem,3.7vw,3.7rem);line-height:.98;letter-spacing:-.025em}
+  .object-copy p{color:#C4C7BB;font-size:.96rem;line-height:1.75;margin:1.1rem 0 0;max-width:40ch}
+  .object-meta{margin-top:1.5rem;border-top:1px solid var(--line-dark)}
+  .object-meta div{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line-dark);align-items:baseline}
+  .object-meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8E9487}
+  .object-meta dd{margin:0;font-size:.82rem;color:#DEE0D6;line-height:1.5}
+  .object-meta dd span{color:#8E9487}
+  .object-link{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.6rem;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--green-bright);border-bottom:1px solid rgba(152,201,59,.4);padding-bottom:.35rem}
+  .object-link svg{transition:transform .4s var(--ease)}
+  .object-link:hover svg{transform:translate(3px,-3px)}
+  .object-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-dark);border-block:1px solid var(--line-dark);margin-top:clamp(1rem,3vw,2rem)}
+  .object-pair figure{margin:0;background:var(--graphite);padding:clamp(1.2rem,2.6vw,2.2rem)}
+  .object-pair .pair-img{overflow:hidden;aspect-ratio:16/9;background:#10120E}
+  .object-pair img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+  .object-pair figcaption{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-top:.9rem}
+  .object-pair figcaption b{font-family:var(--sans);font-size:12px;letter-spacing:.04em;font-weight:600;color:#E7E8DF}
+  .object-pair figcaption span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#8E9487;text-align:right}
+
+  /* ---------- method ---------- */
+  .method-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(2.4rem,4.5vw,4rem)}
+  .method-top .display{max-width:14ch}
+  .method-top .fine{max-width:33ch;text-align:right}
+  .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+  .phase{padding:clamp(1.4rem,2.4vw,2.3rem) clamp(1rem,2vw,1.9rem);border-bottom:1px solid var(--line);position:relative}
+  .phase + .phase{border-left:1px solid var(--line)}
+  .phase::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .phase:hover::before{transform:scaleX(1)}
+  .phase .num{font-family:var(--serif);font-size:2.9rem;line-height:.8;color:var(--green-deep)}
+  .phase h4{font-family:var(--sans);font-size:1.15rem;font-weight:700;letter-spacing:-.02em;margin:1.1rem 0 .35rem}
+  .phase .blurb{font-size:.82rem;line-height:1.6;color:var(--muted);min-height:3.2rem;margin:0}
+  .phase ol{list-style:none;margin:1.2rem 0 0;padding:0;border-top:1px solid var(--line)}
+  .phase li{display:grid;grid-template-columns:1.5rem 1fr;gap:.4rem;padding:.55rem 0;border-bottom:1px solid rgba(205,198,181,.55);font-size:.78rem;line-height:1.4;color:#45483C}
+  .phase li b{font-family:var(--mono);font-weight:400;font-size:9.5px;color:var(--green-deep);padding-top:.15rem}
+  .method-note{display:flex;justify-content:space-between;gap:2rem;margin-top:1.2rem;color:var(--muted)}
+  .method-note .mono{max-width:48ch;line-height:1.6}
+
+  /* ---------- provenance ---------- */
+  .provenance{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,7rem);align-items:start}
+  .provenance-copy .display{font-size:clamp(2.7rem,4.5vw,4.8rem);margin-top:1.5rem;max-width:12ch}
+  .provenance-copy p{margin:1.4rem 0 0;color:#C3C6BA;max-width:38ch;font-size:.95rem;line-height:1.75}
+  .prov-list{border-top:1px solid var(--line-dark)}
+  .prov-row{display:grid;grid-template-columns:2.4rem minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:1rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--line-dark)}
+  .prov-row .no{font-family:var(--mono);font-size:10px;color:#8E9487}
+  .prov-row b{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#E9EBE1;letter-spacing:-.01em}
+  .prov-row span{font-size:.8rem;color:#A7AC9F;line-height:1.45}
+  .prov-row .mark{width:8px;height:8px;border:1px solid var(--green-bright);transform:rotate(45deg)}
+  .prov-foot{display:flex;justify-content:space-between;gap:2rem;margin-top:1.2rem;color:#8E9487}
+
+  /* ---------- contact ---------- */
+  .contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2.4rem,6vw,7rem);align-items:start}
+  .contact .display{font-size:clamp(3rem,6vw,6.2rem);margin-top:1.5rem}
+  .contact .display em{display:block}
+  .contact-copy p{margin:1.5rem 0 0;max-width:36ch;font-size:1rem;line-height:1.75;color:#4A4D41}
+  .contact-details{display:grid;gap:1.35rem;margin-top:clamp(2rem,4vw,3.2rem);border-top:1px solid var(--line);padding-top:1.4rem;max-width:27rem}
+  .contact-details div{display:grid;grid-template-columns:5rem 1fr;gap:1rem;align-items:baseline}
+  .contact-details dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .contact-details dd{margin:0;font-size:.9rem;line-height:1.6;color:#25271F}
+  .contact-details a{border-bottom:1px solid transparent;transition:.25s}
+  .contact-details a:hover{border-color:var(--green-deep);color:var(--green-deep)}
+  .form{padding-top:.3rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem}
+  .field{margin-bottom:1.35rem}
+  .field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#5F6357;margin-bottom:.45rem}
+  .field input,.field textarea,.field select{
+    width:100%;border:0;border-bottom:1px solid #B9B3A2;background:transparent;border-radius:0;
+    padding:.55rem 0 .7rem;font-family:var(--body);font-size:.95rem;color:var(--ink);outline:none;
+    transition:border-color .3s;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green-deep)}
+  .field textarea{resize:vertical;min-height:5.8rem}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236C695E'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .2rem center}
+  .field ::placeholder{color:#9B988D}
+  .form-foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;margin-top:1.2rem;flex-wrap:wrap}
+  .form-foot p{margin:0;font-size:.72rem;color:#7A776B;max-width:26ch;line-height:1.5}
+  .btn-atelier{display:inline-flex;align-items:center;gap:.8rem;background:var(--ink);color:var(--paper);border:0;padding:1rem 1.45rem;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.35s var(--ease)}
+  .btn-atelier:hover{background:var(--green-deep);transform:translateY(-2px)}
+  .btn-atelier svg{transition:transform .4s var(--ease)}
+  .btn-atelier:hover svg{transform:translate(3px,-3px)}
+
+  /* ---------- footer ---------- */
+  .site-foot{background:var(--graphite);color:var(--white);padding-top:clamp(3.5rem,6vw,5.5rem)}
+  .foot-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.3fr;gap:clamp(1.6rem,4vw,4rem);padding-bottom:clamp(2.5rem,5vw,4rem)}
+  .foot-brand img{height:28px;width:auto}
+  .foot-brand p{margin:1.3rem 0 0;max-width:28ch;font-size:.82rem;line-height:1.7;color:#A7AC9F}
+  .foot-col h5{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#8E9487;margin:0 0 1.1rem}
+  .foot-col a,.foot-col span{display:block;font-size:.83rem;color:#C9CCC0;padding:.32rem 0;transition:.25s}
+  .foot-col a:hover{color:var(--green-bright)}
+  .wordmark{border-top:1px solid var(--line-dark);padding:clamp(1rem,2vw,1.6rem) 0 0;overflow:hidden}
+  .wordmark svg, .wordmark div{display:block;width:100%}
+  .wordmark .letters{font-family:var(--serif);font-size:clamp(4rem,15.6vw,15.5rem);line-height:.72;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(246,242,232,.3);white-space:nowrap;transform:translateY(8%);transition:-webkit-text-stroke .5s}
+  .site-foot:hover .wordmark .letters{-webkit-text-stroke-color:rgba(152,201,59,.5)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line-dark);margin-top:1.2rem;padding-block:1.1rem;color:#8E9487;flex-wrap:wrap}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1100px){
+    .nav,.head-cta{display:none}
+    .menu-btn{display:inline-flex}
+    .brand .mono{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:2.6rem}
+    .hero-figure{max-width:640px}
+    .detail-card{left:auto;right:-1.4rem;bottom:-1.4rem;width:10rem}
+    .hero-foot{grid-template-columns:1fr 1fr}
+    .hero-foot .cell:nth-child(3){border-left:0;padding-left:0}
+    .hero-foot .cell{border-top:1px solid var(--line);padding-top:.9rem}
+    .section-head,.atelier,.provenance,.contact{grid-template-columns:1fr;gap:2rem}
+    .atelier-sticky{position:static}
+    .atelier-sticky .display{max-width:20ch}
+    .object{grid-template-columns:1fr;gap:1.8rem}
+    .object:nth-child(even) .object-media{order:0}
+    .object:nth-child(even) .object-copy{order:1}
+    .objects-intro .fine,.method-top .fine{text-align:left}
+    .phases{grid-template-columns:1fr 1fr}
+    .phase:nth-child(3){border-left:0}
+    .phase:nth-child(3),.phase:nth-child(4){border-top:0}
+    .provenance-copy .display{max-width:18ch}
+    .foot-grid{grid-template-columns:1.6fr 1fr 1fr}
+    .foot-col:last-child{grid-column:1/-1}
+  }
+
+  @media(max-width:760px){
+    :root{--pad:1.25rem}
+    .head-in{height:64px}
+    .hero{padding-top:1.6rem}
+    .hero-top .mono:last-child{display:none}
+    h1.hero-title{font-size:clamp(3.1rem,13.6vw,5.4rem);letter-spacing:-.03em}
+    .hero-sub{margin-top:1.6rem;gap:1.4rem}
+    .hero-actions{gap:1.1rem}
+    .mount .ph{aspect-ratio:4/4.6}
+    .detail-card{width:8.1rem;right:-.75rem;bottom:-1rem}
+    .hero-foot{grid-template-columns:1fr;margin-top:3rem}
+    .hero-foot .cell + .cell{border-left:0;padding-left:0}
+    .band{padding-block:4rem}
+    .section-head{grid-template-columns:1fr;gap:1rem}
+    .display{font-size:clamp(2.4rem,10.4vw,3.8rem)}
+    .atelier-cols{grid-template-columns:1fr}
+    .count-rail b{font-size:2.2rem}
+    .objects-intro{flex-direction:column;align-items:flex-start}
+    .object-media img{aspect-ratio:4/3.2}
+    .object-pair{grid-template-columns:1fr}
+    .phases{grid-template-columns:1fr}
+    .phase + .phase{border-left:0}
+    .phase{border-top:1px solid var(--line)}
+    .phase:first-child{border-top:0}
+    .method-note{flex-direction:column;gap:1rem}
+    .prov-row{grid-template-columns:2rem 1fr auto;row-gap:.2rem}
+    .prov-row span{grid-column:2/4}
+    .prov-row .mark{grid-column:3;grid-row:1}
+    .form-row{grid-template-columns:1fr}
+    .form-foot{flex-direction:column;align-items:flex-start}
+    .btn-atelier{width:100%;justify-content:space-between}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+    .wordmark .letters{font-size:21vw}
+    .contact-details div{grid-template-columns:4.4rem 1fr}
+  }
+  @media(max-width:390px){
+    h1.hero-title{font-size:2.9rem}
+    .hero-foot strong{font-size:11px}
+    .count-rail{grid-template-columns:1fr}
+    .count-rail div + div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="#" class="brand" aria-label="Pixoxiq Innovations home">
+      <img src="assets/logo.png" alt="Pixoxiq" />
+      <span class="mono">OEM / ODM<br/>Product atelier</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#atelier">Atelier</a>
+      <a href="#objects">Objects</a>
+      <a href="#method">Method</a>
+      <a href="#provenance">Provenance</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="head-cta">Begin a commission <span class="dot" aria-hidden="true">↗</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+  <nav id="mnav" class="mobile-nav" aria-label="Mobile">
+    <div class="wrap">
+      <a href="#atelier">Atelier <span>01</span></a>
+      <a href="#objects">Objects <span>02</span></a>
+      <a href="#method">Method <span>03</span></a>
+      <a href="#provenance">Provenance <span>04</span></a>
+      <a href="#contact">Contact <span>05</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="mono">Pixoxiq Innovations · Palakkad, Kerala · India</span>
+        <span class="mono status"><i></i> Atelier open — 2026</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">
+            <span class="line" aria-hidden="true"></span>
+            <span class="mono">Consumer electronics · end to end</span>
+          </div>
+          <h1 class="hero-title" id="hero-title">We make ideas<br/><em>tangible.</em></h1>
+          <div class="hero-sub">
+            <p>Pixoxiq is an electronics manufacturer and product-engineering atelier. Research, industrial form, hardware, firmware and production — held in one accountable hand.</p>
+            <div class="hero-actions">
+              <a href="#contact" class="link-solid">Begin a commission
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+              </a>
+              <a href="#objects" class="link-quiet">View the collection</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-figure" aria-label="Reference study of an assembled circuit board">
+          <div class="mount">
+            <div class="ph"><img src="assets/photos/pcbBlue.jpg" alt="Macro reference photograph of a multi-layer circuit board with gold contact pads" /></div>
+          </div>
+          <div class="detail-card" aria-hidden="true">
+            <img src="assets/photos/pcbChip.jpg" alt="" />
+            <div class="mono"><span>Detail 02</span><span>PCB</span></div>
+          </div>
+          <figcaption class="figure-cap">
+            <span class="mono">Study 01 — control board</span>
+            <span class="mono right">Reference<br/>imagery</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-foot" role="list" aria-label="Company credentials">
+        <div class="cell" role="listitem"><strong>ISO 9001:2015</strong><span>Certified quality management</span></div>
+        <div class="cell" role="listitem"><strong>TÜV</strong><span>Product safety certification</span></div>
+        <div class="cell" role="listitem"><strong>Make in India</strong><span>&amp; Make in Kerala</span></div>
+        <div class="cell" role="listitem"><strong>50+ countries</strong><span>Export-ready production</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="atelier" aria-labelledby="atelier-title">
+    <div class="wrap">
+      <div class="atelier">
+        <div class="atelier-sticky reveal">
+          <div class="index mono" style="display:flex;gap:.75rem;align-items:center;color:var(--muted)">
+            <b style="color:var(--green-deep);font-weight:400">01</b><span>— The atelier</span>
+          </div>
+          <h2 class="display" id="atelier-title">One atelier for the <em>whole object.</em></h2>
+        </div>
+        <div class="atelier-body">
+          <p class="lede reveal">Most products are assembled from hand-offs. A studio designs the shell. A consultancy writes the firmware. A factory builds what remains. Pixoxiq keeps the entire object under one roof — so intent survives from first sketch to final carton.</p>
+          <div class="atelier-cols reveal">
+            <p>Our teams cover research, industrial design, electronics, embedded software, prototyping, compliance, manufacturing and export. Decisions are made together, early, by the people who will have to live with them.</p>
+            <p>For brands, that means fewer translation losses, faster iteration and a product that still feels like the original idea when it reaches the shelf.</p>
+          </div>
+          <div class="principles reveal">
+            <div class="principle"><b>01</b><div><strong>Form follows intention</strong><span>Industrial design begins with the user and the market, not the mould.</span></div></div>
+            <div class="principle"><b>02</b><div><strong>Engineering is the material</strong><span>Hardware, firmware and enclosure engineered as one system, for manufacture from day one.</span></div></div>
+            <div class="principle"><b>03</b><div><strong>Production is a design decision</strong><span>DFM, tooling and quality planning are part of the design conversation — not a later negotiation.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="count-rail reveal" aria-label="Atelier facts">
+        <div><b>12</b><span>Capabilities under one roof</span></div>
+        <div><b>04</b><span>Stations, concept to launch</span></div>
+        <div><b>01</b><span>Accountable partner</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark" id="objects" aria-labelledby="objects-title">
+    <div class="wrap">
+      <div class="objects-intro">
+        <div class="reveal">
+          <div class="mono" style="color:var(--green-bright);margin-bottom:1rem">02 — Selected disciplines</div>
+          <h2 class="display" id="objects-title">The <em>collection.</em></h2>
+        </div>
+        <p class="fine reveal">Three plates from a twelve-part capability. Every object is a promise: the thinking does not leave the room.</p>
+      </div>
+
+      <article class="object reveal">
+        <div class="object-media">
+          <img src="assets/photos/drafting.jpg" alt="Reference photograph of a technical drawing with a metal ruler" />
+          <span class="tag">Plate 01 · Form &amp; prototype</span>
+        </div>
+        <div class="object-copy">
+          <div class="object-num"><span class="mono">Object 01</span><span class="line"></span><span class="mono">Design</span></div>
+          <h3>Form, before the tooling.</h3>
+          <p>Industrial design and rapid prototyping sit together. Ergonomics, CMF and enclosure architecture are tested as physical objects — not slides — before a mould is cut.</p>
+          <dl class="object-meta">
+            <div><dt>Disciplines</dt><dd>Industrial design · 3D CAD · Prototyping</dd></div>
+            <div><dt>Outputs</dt><dd>CAD files · renders · functional models <span>·</span> DFM review</dd></div>
+          </dl>
+          <a href="#" class="object-link">Explore design &amp; prototyping
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="object reveal">
+        <div class="object-media">
+          <img src="assets/photos/pcbChip.jpg" alt="Reference macro photograph of a green circuit board with a microcontroller and surface-mount components" />
+          <span class="tag">Plate 02 · Electronics &amp; firmware</span>
+        </div>
+        <div class="object-copy">
+          <div class="object-num"><span class="mono">Object 02</span><span class="line"></span><span class="mono">Intelligence</span></div>
+          <h3>The board is the argument.</h3>
+          <p>Hardware and embedded engineering developed as one stack: board architecture, component selection, firmware, connectivity and power — validated together, early.</p>
+          <dl class="object-meta">
+            <div><dt>Disciplines</dt><dd>Electronics · embedded firmware · IoT</dd></div>
+            <div><dt>Outputs</dt><dd>Schematics · PCB · firmware <span>·</span> connected product</dd></div>
+          </dl>
+          <a href="#" class="object-link">Explore engineering
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="object reveal">
+        <div class="object-media">
+          <img src="assets/photos/pcbDark.jpg" alt="Reference macro photograph of an assembled electronics board with capacitors and integrated circuits" />
+          <span class="tag">Plate 03 · Production &amp; quality</span>
+        </div>
+        <div class="object-copy">
+          <div class="object-num"><span class="mono">Object 03</span><span class="line"></span><span class="mono">Production</span></div>
+          <h3>Made, measured, repeated.</h3>
+          <p>OEM manufacturing with incoming, in-process and final inspection. DFM-led engineering and documented quality control keep the object honest at production scale.</p>
+          <dl class="object-meta">
+            <div><dt>Disciplines</dt><dd>OEM / ODM · DFM · quality assurance</dd></div>
+            <div><dt>Outputs</dt><dd>Production runs · inspection records <span>·</span> export-ready goods</dd></div>
+          </dl>
+          <a href="#" class="object-link">Explore manufacturing
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <div class="object-pair reveal">
+        <figure>
+          <div class="pair-img"><img src="assets/photos/packaging.jpg" alt="Reference photograph of a plain kraft product packaging box" /></div>
+          <figcaption><b>Branding &amp; packaging</b><span>Identity · carton · print-ready</span></figcaption>
+        </figure>
+        <figure>
+          <div class="pair-img"><img src="assets/photos/port.jpg" alt="Reference photograph of a container port with stacked export containers" /></div>
+          <figcaption><b>Global export</b><span>Documentation · logistics · 50+ countries</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="method-top">
+        <div class="reveal">
+          <div class="mono" style="color:var(--green-deep);margin-bottom:1rem">03 — The method</div>
+          <h2 class="display" id="method-title">Four stations. <em>Twelve steps.</em></h2>
+        </div>
+        <p class="fine reveal">One continuous line from the first question to the first shipment. Scroll the method as you would walk the atelier floor.</p>
+      </div>
+
+      <div class="phases reveal">
+        <div class="phase">
+          <span class="num">01</span>
+          <h4>Discover</h4>
+          <p class="blurb">Understand the user, validate the market and shape the product's form.</p>
+          <ol>
+            <li><b>01</b><span>Ideation &amp; concept</span></li>
+            <li><b>02</b><span>Market research</span></li>
+            <li><b>03</b><span>Industrial design</span></li>
+          </ol>
+        </div>
+        <div class="phase">
+          <span class="num">02</span>
+          <h4>Engineer</h4>
+          <p class="blurb">Hardware, firmware and validation — designed for manufacture from day one.</p>
+          <ol>
+            <li><b>04</b><span>R&amp;D engineering</span></li>
+            <li><b>05</b><span>Compliance testing</span></li>
+            <li><b>06</b><span>Prototype development</span></li>
+            <li><b>07</b><span>Housing design</span></li>
+          </ol>
+        </div>
+        <div class="phase">
+          <span class="num">03</span>
+          <h4>Brand</h4>
+          <p class="blurb">Identity, packaging and visuals that make the object shelf-ready.</p>
+          <ol>
+            <li><b>08</b><span>Branding &amp; identity</span></li>
+            <li><b>09</b><span>Packaging design</span></li>
+            <li><b>10</b><span>3D visualisation</span></li>
+          </ol>
+        </div>
+        <div class="phase">
+          <span class="num">04</span>
+          <h4>Launch</h4>
+          <p class="blurb">Digital presence and global distribution to scale the product.</p>
+          <ol>
+            <li><b>11</b><span>Digital presence</span></li>
+            <li><b>12</b><span>Launch &amp; growth</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="method-note">
+        <span class="mono">End of line — product ready</span>
+        <span class="mono">Photography is reference imagery pending PIXOXIQ project archive</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--dark" id="provenance" aria-labelledby="prov-title">
+    <div class="wrap">
+      <div class="provenance">
+        <div class="provenance-copy reveal">
+          <div class="mono" style="color:var(--green-bright)">04 — Provenance</div>
+          <h2 class="display" id="prov-title">Credentials, not <em>claims.</em></h2>
+          <p>The work is supported by documented systems, not adjectives. Certification details and certificate copies are available on request.</p>
+        </div>
+        <div class="reveal">
+          <div class="prov-list">
+            <div class="prov-row"><span class="no">01</span><b>ISO 9001:2015</b><span>Quality management system — documented, audited processes</span><span class="mark" aria-hidden="true"></span></div>
+            <div class="prov-row"><span class="no">02</span><b>TÜV certified</b><span>Third-party product safety verification</span><span class="mark" aria-hidden="true"></span></div>
+            <div class="prov-row"><span class="no">03</span><b>Make in India</b><span>Domestic electronics manufacturing initiative</span><span class="mark" aria-hidden="true"></span></div>
+            <div class="prov-row"><span class="no">04</span><b>Make in Kerala</b><span>Regional industrial development initiative</span><span class="mark" aria-hidden="true"></span></div>
+            <div class="prov-row"><span class="no">05</span><b>In-house R&amp;D</b><span>Hardware, firmware, design and prototyping teams</span><span class="mark" aria-hidden="true"></span></div>
+            <div class="prov-row"><span class="no">06</span><b>Export-ready</b><span>Documentation and compliance support for 50+ countries</span><span class="mark" aria-hidden="true"></span></div>
+          </div>
+          <div class="prov-foot mono"><span>Quality is a process, not a promise.</span><span>Palakkad · Kerala · India</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper2" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-copy reveal">
+          <div class="mono" style="color:var(--green-deep)">05 — Commission</div>
+          <h2 class="display" id="contact-title">Begin a <em>commission.</em></h2>
+          <p>Tell us what you are making. We will tell you how we would take it from first sketch to a production-ready object.</p>
+          <dl class="contact-details">
+            <div><dt>Email</dt><dd><a href="mailto:info@pixoxiq.com">info@pixoxiq.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+919633507369">+91 96335 07369</a><br/><a href="tel:+917356436944">+91 73564 36944</a></dd></div>
+            <div><dt>Atelier</dt><dd>Building No. 12/186/I, 12/186/J<br/>Marayamkunnu, Thrithala<br/>Palakkad, Kerala 679552, India</dd></div>
+          </dl>
+        </div>
+        <form class="form reveal" onsubmit="event.preventDefault(); this.querySelector('.btn-atelier').innerHTML='Enquiry noted — preview only';">
+          <div class="form-row">
+            <div class="field"><label for="a-name">Name</label><input id="a-name" name="name" type="text" placeholder="Your name" /></div>
+            <div class="field"><label for="a-company">Company</label><input id="a-company" name="company" type="text" placeholder="Your company" /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" placeholder="you@company.com" /></div>
+            <div class="field"><label for="a-phone">Phone</label><input id="a-phone" name="phone" type="tel" placeholder="+91" /></div>
+          </div>
+          <div class="field"><label for="a-service">What are you making?</label>
+            <select id="a-service" name="service">
+              <option>OEM manufacturing</option>
+              <option>ODM / full product development</option>
+              <option>Industrial design</option>
+              <option>Embedded / IoT engineering</option>
+              <option>Prototyping</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="a-brief">The brief</label><textarea id="a-brief" name="brief" placeholder="Product, stage, quantities, timeline…"></textarea></div>
+          <div class="form-foot">
+            <p>This is a design preview. The production form posts to the existing enquiry API.</p>
+            <button class="btn-atelier" type="submit">Send the brief
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="Pixoxiq" />
+        <p>Consumer electronics, engineered end to end. Research, design, firmware, production and export from Palakkad, Kerala.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Atelier</h5>
+        <a href="#atelier">The company</a>
+        <a href="#objects">Capabilities</a>
+        <a href="#method">Method</a>
+        <a href="#provenance">Credentials</a>
+      </div>
+      <div class="foot-col">
+        <h5>Studio</h5>
+        <a href="#contact">Commissions</a>
+        <a href="#">Careers</a>
+        <a href="#">Newsletter</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Direct</h5>
+        <a href="mailto:info@pixoxiq.com">info@pixoxiq.com</a>
+        <a href="tel:+919633507369">+91 96335 07369</a>
+        <span>Thrithala, Palakkad<br/>Kerala 679552, India</span>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true"><div class="letters">PIXOXIQ</div></div>
+    <div class="foot-bottom mono">
+      <span>© 2026 Pixoxiq Innovations Pvt. Ltd.</span>
+      <span>Concept A — The Product Atelier</span>
+      <span>Photography: Unsplash · reference imagery</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const mnav = document.getElementById('mnav');
+  btn.addEventListener('click', () => {
+    const open = mnav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noanim = new URLSearchParams(location.search).has('noanim');
+  if (reduced || noanim) {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '-60px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  }
+</script>
+</body>
+</html>

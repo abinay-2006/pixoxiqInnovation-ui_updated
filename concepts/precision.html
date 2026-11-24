@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PIXOXIQ — The Precision Index (Concept C)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#F6F3EC;
+    --ivory-2:#EFEBE0;
+    --ivory-3:#E6E1D3;
+    --ink:#111210;
+    --ink-2:#26281F;
+    --line:#D5D0C2;
+    --line-2:#BEB8A8;
+    --muted:#6F6D63;
+    --green:#5C7A33;
+    --green-bright:#80B918;
+    --graphite:#1A1C17;
+    --white:#F5F2E9;
+    --sans:"Manrope", "Inter", system-ui, sans-serif;
+    --body:"Inter", system-ui, sans-serif;
+    --serif:"Instrument Serif", Georgia, serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --pad:clamp(1.25rem, 4.6vw, 4.75rem);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  ::selection{background:var(--green-bright);color:var(--ink)}
+  .wrap{width:100%;max-width:1460px;margin-inline:auto;padding-inline:var(--pad)}
+  .mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.55}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+  .topline{border-bottom:1px solid var(--line);background:var(--ivory)}
+  .topline-in{display:flex;justify-content:space-between;gap:1.5rem;align-items:center;padding-block:.55rem;color:var(--muted)}
+  .topline-in .right{display:flex;gap:1.4rem}
+  .topline-in b{font-weight:400;color:var(--green)}
+
+  /* header */
+  .site-head{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:80px}
+  .brand{display:flex;align-items:center;gap:1rem;min-width:0}
+  .brand img{height:31px;width:auto}
+  .brand .mono{padding-left:1rem;border-left:1px solid var(--line);color:var(--muted)}
+  .nav{display:flex;gap:clamp(1.2rem,2.6vw,2.8rem);align-items:center}
+  .nav a{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#4B4E43;padding:.35rem 0;position:relative}
+  .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--green);transition:width .35s var(--ease)}
+  .nav a:hover::after,.nav a[aria-current="page"]::after{width:100%}
+  .head-cta{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.35rem}
+  .head-cta:hover{color:var(--green);border-color:var(--green)}
+  .menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;align-items:center;justify-content:center}
+  .menu-btn span{width:17px;height:1px;background:var(--ink);display:block;position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:17px;height:1px;background:var(--ink)}
+  .menu-btn span::before{top:-5px}.menu-btn span::after{top:5px}
+  .mobile-nav{display:none;border-top:1px solid var(--line)}
+  .mobile-nav.open{display:block}
+  .mobile-nav a{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .mobile-nav a span{font-family:var(--mono);font-weight:400;color:var(--green)}
+
+  /* hero */
+  .hero{padding-block:clamp(2.6rem,5vw,4.5rem) 0}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:clamp(2rem,5vw,6rem);align-items:start}
+  .hero-copy{padding-top:clamp(0rem,1.5vw,1.2rem);min-width:0}
+  .hero-index{display:flex;align-items:center;gap:1rem;color:var(--muted)}
+  .hero-index b{color:var(--green);font-family:var(--mono);font-weight:400}
+  .hero-index .line{height:1px;width:56px;background:var(--line-2)}
+  h1{font-family:var(--sans);font-weight:500;margin:1.6rem 0 0;font-size:clamp(3.2rem,7.2vw,7.3rem);line-height:.94;letter-spacing:-.06em;text-wrap:balance}
+  h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.03em;color:var(--green)}
+  .hero-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3.5vw,3.5rem);margin-top:clamp(2rem,3.6vw,3.2rem);max-width:52rem}
+  .hero-body p{margin:0;font-size:.98rem;line-height:1.75;color:#4C4F44}
+  .hero-body p:first-child{font-size:1.05rem;color:#2E3029}
+  .hero-actions{display:flex;align-items:center;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+  .link-index{display:inline-flex;align-items:center;gap:.65rem;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:.4rem;transition:.3s}
+  .link-index:hover{color:var(--green);border-color:var(--green)}
+  .link-index svg{transition:transform .35s var(--ease)}
+  .link-index:hover svg{transform:translate(3px,-3px)}
+  .quiet-link{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:.2rem}
+  .quiet-link:hover{color:var(--ink);border-color:var(--line-2)}
+
+  .hero-figure{min-width:0}
+  .hero-media{position:relative;overflow:hidden;background:var(--ivory-3);border:1px solid var(--line)}
+  .hero-media img{width:100%;aspect-ratio:4/4.7;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+  .hero-media .stamp{position:absolute;right:0;top:0;background:var(--ivory);border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5rem .65rem;color:var(--green)}
+  .hero-figcap{display:flex;justify-content:space-between;gap:1rem;margin-top:.65rem;color:var(--muted)}
+  .hero-facts{border-top:1px solid var(--line);margin-top:1.6rem}
+  .hero-facts div{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .hero-facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .hero-facts dd{margin:0;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:-.005em;color:#2B2D26}
+  .hero-facts a:hover{color:var(--green)}
+
+  /* capability index */
+  .cap-index{margin-top:clamp(2.6rem,5vw,4.8rem);border-top:1px solid var(--line-2)}
+  .cap-head{display:flex;justify-content:space-between;gap:1.5rem;padding-block:.8rem;border-bottom:1px solid var(--line);color:var(--muted)}
+  .cap-head b{font-weight:400;color:var(--green)}
+  .cap-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,5vw,5rem)}
+  .cap-row{display:grid;grid-template-columns:2.4rem 1.25fr 1fr 1.2rem;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line);position:relative;transition:.3s}
+  .cap-row::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .cap-row:hover::before{transform:scaleX(1)}
+  .cap-row .no{font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .cap-row b{font-family:var(--sans);font-size:.98rem;font-weight:600;letter-spacing:-.022em;transition:color .25s}
+  .cap-row:hover b{color:var(--green)}
+  .cap-row span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .cap-row i{font-style:normal;color:var(--muted);transition:.3s}
+  .cap-row:hover i{color:var(--green);transform:translate(2px,-2px)}
+
+  /* sections */
+  section{position:relative}
+  .band{padding-block:clamp(4.5rem,9vw,8.5rem)}
+  .band--ivory{background:var(--ivory)}
+  .band--ivory2{background:var(--ivory-2)}
+  .band--dark{background:var(--graphite);color:var(--white)}
+  .band--dark .mono{color:#9B9F92}
+  .band--dark .rule{background:rgba(245,242,233,.14)}
+  .section-tag{display:flex;align-items:center;gap:.9rem;color:var(--muted)}
+  .section-tag b{font-family:var(--mono);font-weight:400;color:var(--green)}
+  .band--dark .section-tag b{color:var(--green-bright)}
+  .section-tag .line{width:40px;height:1px;background:var(--line-2)}
+  .band--dark .section-tag .line{background:rgba(245,242,233,.26)}
+
+  /* profile */
+  .profile{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,6fr) minmax(0,4fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start}
+  .profile-statement{min-width:0}
+  .profile-statement h2{font-family:var(--sans);font-weight:500;letter-spacing:-.05em;line-height:1.02;font-size:clamp(2.2rem,3.8vw,3.9rem);margin:0;max-width:18ch}
+  .profile-statement h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green);letter-spacing:-.02em}
+  .profile-copy{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}
+  .profile-copy p{margin:0;font-size:.9rem;line-height:1.75;color:#4B4E43}
+  .profile-facts{border-top:1px solid var(--line-2)}
+  .profile-facts div{display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .profile-facts dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .profile-facts dd{margin:0;font-size:.82rem;line-height:1.55;color:#2C2E27}
+  .profile-quote{grid-column:1/-1;margin-top:clamp(2.2rem,4.5vw,4rem);padding-top:clamp(1.6rem,3vw,2.4rem);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,8fr) minmax(0,2fr);gap:2rem;align-items:start}
+  .profile-quote blockquote{grid-column:2;margin:0;font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.9rem);line-height:1.14;letter-spacing:-.02em;color:#272921;max-width:24ch}
+  .profile-quote blockquote em{color:var(--green)}
+  .profile-quote .mono{grid-column:3;text-align:right;color:var(--muted);max-width:12ch;justify-self:end}
+  .profile-band{grid-column:1/-1;margin-top:clamp(2.2rem,4.5vw,4rem);position:relative;border-top:1px solid var(--line);padding-top:.7rem}
+  .profile-band .img{overflow:hidden;border:1px solid var(--line);margin-top:.6rem}
+  .profile-band img{width:100%;aspect-ratio:21/8;object-fit:cover;filter:saturate(.72) contrast(1.02)}
+  .profile-band .cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.55rem;color:var(--muted)}
+
+  /* method */
+  .method-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:clamp(2.2rem,4.5vw,3.8rem)}
+  .method-head h2{font-family:var(--sans);font-weight:500;letter-spacing:-.055em;line-height:1;font-size:clamp(2.3rem,4.6vw,4.6rem);margin:1rem 0 0;max-width:15ch}
+  .method-head h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green)}
+  .method-head p{margin:0;max-width:31ch;font-size:.86rem;line-height:1.7;color:var(--muted);text-align:right}
+  .sequence{border-top:1px solid var(--line-2)}
+  .seq-row{display:grid;grid-template-columns:5.5rem minmax(0,2.4fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(1rem,3vw,3rem);align-items:start;padding:clamp(1.4rem,2.6vw,2.2rem) 0;border-bottom:1px solid var(--line);position:relative;transition:.3s}
+  .seq-row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--green);transition:width .5s var(--ease)}
+  .seq-row:hover::before{width:100%}
+  .seq-num{font-family:var(--sans);font-weight:500;letter-spacing:-.05em;font-size:clamp(1.8rem,2.8vw,2.7rem);line-height:.8;color:var(--green)}
+  .seq-name h3{font-family:var(--sans);font-size:clamp(1.3rem,2vw,1.8rem);font-weight:600;letter-spacing:-.03em;margin:0}
+  .seq-name p{margin:.45rem 0 0;font-size:.8rem;line-height:1.6;color:var(--muted);max-width:30ch}
+  .seq-meta{display:grid;gap:.25rem;padding-top:.15rem}
+  .seq-meta span{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem}
+  .steps li{list-style:none;display:grid;grid-template-columns:1.5rem 1fr;gap:.4rem;padding:.35rem 0;font-size:.78rem;line-height:1.45;color:#3D4036;border-top:1px solid rgba(213,208,194,.7)}
+  .steps li b{font-family:var(--mono);font-size:8.5px;color:var(--green);font-weight:400;padding-top:.1rem}
+  .method-foot{display:flex;justify-content:space-between;gap:2rem;margin-top:1rem;color:var(--muted)}
+
+  /* assurance */
+  .assurance{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,6vw,7rem);align-items:center}
+  .assurance-copy h2{font-family:var(--sans);font-weight:500;letter-spacing:-.055em;line-height:.98;font-size:clamp(2.6rem,5vw,5rem);margin:1.2rem 0 0}
+  .assurance-copy h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green-bright)}
+  .assurance-copy p{margin:1.4rem 0 0;max-width:36ch;font-size:.92rem;line-height:1.75;color:#B9BDB1}
+  .assurance-stamp{display:flex;align-items:baseline;gap:1rem;margin-top:2rem;border-top:1px solid rgba(245,242,233,.16);padding-top:1.2rem}
+  .assurance-stamp b{font-family:var(--sans);font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:600;letter-spacing:-.04em;color:var(--white)}
+  .assurance-stamp span{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#9B9F92;line-height:1.5}
+  .assurance-list{border-top:1px solid rgba(245,242,233,.16)}
+  .ass-row{display:grid;grid-template-columns:2rem 1.4fr 1.6fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(245,242,233,.12);align-items:baseline}
+  .ass-row .no{font-family:var(--mono);font-size:8.5px;color:#8E9387}
+  .ass-row b{font-family:var(--sans);font-size:.88rem;font-weight:600;letter-spacing:-.01em;color:var(--white)}
+  .ass-row span{font-size:.74rem;color:#9B9F92;line-height:1.5}
+  .ass-foot{display:flex;justify-content:space-between;margin-top:1rem;color:#8E9387}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:clamp(2.2rem,6vw,7rem);align-items:start}
+  .contact-copy h2{font-family:var(--sans);font-weight:500;letter-spacing:-.058em;line-height:.95;font-size:clamp(3rem,6vw,6.2rem);margin:1.2rem 0 0}
+  .contact-copy h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--green)}
+  .contact-copy p{margin:1.4rem 0 0;max-width:34ch;font-size:.94rem;line-height:1.75;color:#4A4D42}
+  .contact-details{margin-top:2.2rem;border-top:1px solid var(--line-2);max-width:28rem}
+  .contact-details div{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .contact-details dt{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .contact-details dd{margin:0;font-size:.82rem;line-height:1.6;color:#282A23}
+  .contact-details a:hover{color:var(--green)}
+  .form{width:100%}
+  .form-top{display:flex;justify-content:space-between;padding-bottom:.7rem;border-bottom:1px solid var(--line-2);color:var(--muted)}
+  .form-top b{font-weight:400;color:var(--green)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;margin-top:1.2rem}
+  .f{margin-bottom:1.15rem}
+  .f.full{grid-column:1/-1}
+  .f label{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+  .f input,.f textarea,.f select{width:100%;border:0;border-bottom:1px solid var(--line-2);background:transparent;border-radius:0;padding:.5rem 0 .6rem;font-family:var(--body);font-size:.9rem;color:var(--ink);outline:none;transition:border-color .3s}
+  .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--green)}
+  .f textarea{min-height:5rem;resize:vertical}
+  .f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236F6D63'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .2rem center}
+  .f ::placeholder{color:#A19E92}
+  .form-foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;border-top:1px solid var(--line);margin-top:.4rem;padding-top:1.1rem;flex-wrap:wrap}
+  .form-foot p{margin:0;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);max-width:27ch;line-height:1.6}
+  .btn-submit{display:inline-flex;align-items:center;gap:.7rem;background:var(--ink);color:var(--ivory);border:0;padding:.9rem 1.25rem;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:.35s var(--ease)}
+  .btn-submit:hover{background:var(--green);transform:translateY(-2px)}
+  .btn-submit svg{transition:transform .35s var(--ease)}
+  .btn-submit:hover svg{transform:translate(3px,-3px)}
+
+  /* footer */
+  .site-foot{background:var(--ivory);border-top:1px solid var(--line-2);padding-top:clamp(2.6rem,5vw,4rem)}
+  .foot-grid{display:grid;grid-template-columns:2.4fr 1fr 1fr 1.4fr;gap:clamp(1.5rem,4vw,4rem);padding-bottom:clamp(2.2rem,4vw,3.4rem)}
+  .foot-brand img{height:29px;width:auto}
+  .foot-brand p{max-width:29ch;margin:1.1rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.7}
+  .foot-col h5{font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .9rem}
+  .foot-col a,.foot-col span{display:block;padding:.28rem 0;font-size:.8rem;color:#3E4036;transition:.25s}
+  .foot-col a:hover{color:var(--green)}
+  .wordmark{border-top:1px solid var(--line);overflow:hidden;padding-top:1rem}
+  .letters{font-family:var(--sans);font-weight:600;letter-spacing:-.065em;line-height:.72;font-size:clamp(4rem,15.8vw,15.8rem);color:var(--ivory-3);white-space:nowrap;transform:translateY(9%);transition:.5s}
+  .site-foot:hover .letters{color:#DCD5C4}
+  .foot-bottom{display:flex;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line);margin-top:1.2rem;padding-block:1rem;color:var(--muted);flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+
+  @media(max-width:1100px){
+    .nav,.head-cta{display:none}
+    .menu-btn{display:inline-flex}
+    .brand .mono{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+    .hero-figure{max-width:680px}
+    .hero-media img{aspect-ratio:16/10}
+    .profile{grid-template-columns:1fr 1fr;gap:2rem}
+    .profile-statement{grid-column:1/-1}
+    .profile-quote{grid-template-columns:1fr;gap:1rem}
+    .profile-quote blockquote{grid-column:1}
+    .profile-quote .mono{grid-column:1;text-align:left;justify-self:start;max-width:none}
+    .profile-band{grid-column:1/-1}
+    .seq-row{grid-template-columns:4rem 1.4fr 1.6fr}
+    .seq-meta{display:none}
+    .assurance,.contact{grid-template-columns:1fr;gap:2.4rem}
+    .method-head{flex-direction:column;align-items:flex-start;gap:1rem}
+    .method-head p{text-align:left}
+    .foot-grid{grid-template-columns:1.6fr 1fr 1fr}
+    .foot-col:last-child{grid-column:1/-1}
+  }
+  @media(max-width:760px){
+    :root{--pad:1.25rem}
+    .topline-in .right span:last-child{display:none}
+    .head-in{height:66px}
+    .hero{padding-top:2rem}
+    h1{font-size:clamp(2.9rem,13.4vw,5rem)}
+    .hero-body{grid-template-columns:1fr;gap:1rem;margin-top:1.6rem}
+    .hero-body p:first-child{font-size:1rem}
+    .hero-media img{aspect-ratio:4/3.4}
+    .cap-cols{grid-template-columns:1fr}
+    .cap-row{grid-template-columns:2rem 1.3fr 1.2rem;padding:.85rem 0}
+    .cap-row span{display:none}
+    .band{padding-block:4rem}
+    .profile{grid-template-columns:1fr}
+    .profile-copy{grid-template-columns:1fr}
+    .profile-quote blockquote{font-size:1.7rem}
+    .method-head h2{font-size:clamp(2.2rem,10vw,3.4rem)}
+    .seq-row{grid-template-columns:3rem 1fr;gap:1rem;row-gap:.8rem}
+    .steps{grid-column:1/-1;grid-template-columns:1fr;margin-top:.2rem}
+    .steps li{padding:.4rem 0}
+    .method-foot{flex-direction:column;gap:.5rem}
+    .assurance h2{font-size:clamp(2.4rem,10vw,3.5rem)}
+    .ass-row{grid-template-columns:1.8rem 1fr;row-gap:.1rem}
+    .ass-row span{grid-column:2}
+    .form-grid{grid-template-columns:1fr}
+    .form-foot{flex-direction:column;align-items:flex-start}
+    .btn-submit{width:100%;justify-content:space-between}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+    .contact-details div{grid-template-columns:4.6rem 1fr}
+  }
+  @media(max-width:390px){
+    h1{font-size:2.7rem}
+    .topline-in{font-size:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topline">
+  <div class="wrap topline-in mono">
+    <span>Pixoxiq Innovations Pvt. Ltd. — Palakkad, Kerala, India</span>
+    <span class="right"><span><b>●</b> OEM / ODM / R&amp;D</span><span>Est. quality systems · ISO 9001:2015</span></span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="#" class="brand" aria-label="Pixoxiq Innovations home">
+      <img src="assets/logo.png" alt="Pixoxiq" />
+      <span class="mono">Electronics<br/>manufacturing</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#profile">Profile</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#method">Method</a>
+      <a href="#assurance">Assurance</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="head-cta">Enquiries <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+  <nav id="mnav" class="mobile-nav" aria-label="Mobile">
+    <div class="wrap">
+      <a href="#profile">Profile <span>01</span></a>
+      <a href="#capabilities">Capabilities <span>02</span></a>
+      <a href="#method">Method <span>03</span></a>
+      <a href="#assurance">Assurance <span>04</span></a>
+      <a href="#contact">Contact <span>05</span></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-index mono"><b>01</b><span class="line" aria-hidden="true"></span><span>Profile / capabilities</span></div>
+          <h1 id="hero-title">Electronics,<br/>engineered<br/><em>end to end.</em></h1>
+          <div class="hero-body">
+            <p>Pixoxiq Innovations is a consumer-electronics manufacturer and product-engineering partner. We take an object from research and industrial design through hardware, firmware and production.</p>
+            <p>One partner across the full product lifecycle — In-house R&amp;D, OEM/ODM manufacturing and export-ready production from Kerala, India.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="#contact" class="link-index">Start an enquiry
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+            <a href="#capabilities" class="quiet-link">Index of capabilities</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-media">
+            <img src="assets/photos/pcbTraces.jpg" alt="Reference macro photograph of fine circuit traces on a printed circuit board" />
+            <span class="stamp mono">Ref. 01</span>
+          </div>
+          <figcaption class="hero-figcap mono"><span>Printed circuit study</span><span>Reference imagery</span></figcaption>
+          <dl class="hero-facts">
+            <div><dt>Base</dt><dd>Thrithala, Palakkad, Kerala</dd></div>
+            <div><dt>Model</dt><dd>OEM · ODM · in-house R&amp;D</dd></div>
+            <div><dt>Quality</dt><dd>ISO 9001:2015 · TÜV certified</dd></div>
+            <div><dt>Reach</dt><dd>Export support · 50+ countries</dd></div>
+          </dl>
+        </figure>
+      </div>
+
+      <div class="cap-index" id="capabilities">
+        <div class="cap-head mono"><span>Index of capabilities</span><b>12 disciplines / one partner</b><span>01 — 12</span></div>
+        <div class="cap-cols">
+          <a class="cap-row" href="#"><span class="no">01</span><b>OEM Manufacturing</b><span>Production</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">02</span><b>ODM Solutions</b><span>Development</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">03</span><b>IoT Product Development</b><span>Connected</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">04</span><b>Industrial Design</b><span>Form</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">05</span><b>Embedded Engineering</b><span>Firmware</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">06</span><b>Software Development</b><span>Digital</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">07</span><b>Rapid Prototyping</b><span>Validation</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">08</span><b>Compliance Testing</b><span>Certification</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">09</span><b>Quality Assurance</b><span>Inspection</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">10</span><b>Branding &amp; Packaging</b><span>Identity</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">11</span><b>DFM Optimization</b><span>Manufacture</span><i aria-hidden="true">↗</i></a>
+          <a class="cap-row" href="#"><span class="no">12</span><b>Global Export</b><span>Reach</span><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ivory" id="profile" aria-labelledby="profile-title">
+    <div class="wrap">
+      <div class="profile">
+        <div class="section-tag mono reveal"><b>02</b><span class="line" aria-hidden="true"></span><span>Profile</span></div>
+        <div class="profile-statement reveal">
+          <h2 id="profile-title">A manufacturer that begins <em>before</em> the factory.</h2>
+          <div class="profile-copy">
+            <p>Pixoxiq bridges the gap between concept and consumer. Research, industrial design, electronics, embedded software, prototyping and mass production are held by one accountable team.</p>
+            <p>For brands and businesses, that means fewer hand-offs, earlier answers and a product that still resembles the original intent when it reaches the shelf.</p>
+          </div>
+        </div>
+        <div class="profile-facts reveal">
+          <div><dt>Company</dt><dd>Pixoxiq Innovations Pvt. Ltd.</dd></div>
+          <div><dt>Location</dt><dd>Thrithala, Palakkad<br/>Kerala 679552, India</dd></div>
+          <div><dt>Capabilities</dt><dd>12 disciplines under one roof</dd></div>
+          <div><dt>Model</dt><dd>OEM · ODM · full product development</dd></div>
+          <div><dt>Quality</dt><dd>ISO 9001:2015 · TÜV</dd></div>
+          <div><dt>Initiatives</dt><dd>Make in India · Make in Kerala</dd></div>
+        </div>
+
+        <div class="profile-quote reveal">
+          <blockquote>“Enhancing everyday life with smart and <em>seamless technology.</em>”</blockquote>
+          <span class="mono">Vision<br/>Pixoxiq Innovations</span>
+        </div>
+
+        <div class="profile-band reveal">
+          <div class="cap mono"><span>Reference imagery / electronics engineering</span><span>Not a PIXOXIQ facility photograph</span></div>
+          <div class="img"><img src="assets/photos/pcbChip.jpg" alt="Reference macro photograph of an assembled green circuit board" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ivory2" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="method-head">
+        <div class="reveal">
+          <div class="section-tag mono"><b>03</b><span class="line" aria-hidden="true"></span><span>Method</span></div>
+          <h2 id="method-title">A sequence, not a <em>promise.</em></h2>
+        </div>
+        <p class="reveal">Four stations and twelve steps from the first question to the first shipment. Each station has defined outputs — and an owner.</p>
+      </div>
+
+      <div class="sequence reveal">
+        <div class="seq-row">
+          <span class="seq-num">01</span>
+          <div class="seq-name"><h3>Discover</h3><p>Understand the user, validate the market and shape the product's form.</p></div>
+          <div class="seq-meta"><span>Station 01 / 04</span><span>Output — validated concept</span></div>
+          <ul class="steps">
+            <li><b>01</b><span>Ideation &amp; concept</span></li>
+            <li><b>02</b><span>Market research</span></li>
+            <li><b>03</b><span>Industrial design</span></li>
+          </ul>
+        </div>
+        <div class="seq-row">
+          <span class="seq-num">02</span>
+          <div class="seq-name"><h3>Engineer</h3><p>Hardware, firmware and validation — designed for manufacture from day one.</p></div>
+          <div class="seq-meta"><span>Station 02 / 04</span><span>Output — production-ready design</span></div>
+          <ul class="steps">
+            <li><b>04</b><span>R&amp;D engineering</span></li>
+            <li><b>05</b><span>Compliance testing</span></li>
+            <li><b>06</b><span>Prototype development</span></li>
+            <li><b>07</b><span>Housing design</span></li>
+          </ul>
+        </div>
+        <div class="seq-row">
+          <span class="seq-num">03</span>
+          <div class="seq-name"><h3>Brand</h3><p>Identity, packaging and visuals that make the product shelf-ready.</p></div>
+          <div class="seq-meta"><span>Station 03 / 04</span><span>Output — market-ready identity</span></div>
+          <ul class="steps">
+            <li><b>08</b><span>Branding &amp; identity</span></li>
+            <li><b>09</b><span>Packaging design</span></li>
+            <li><b>10</b><span>3D visualisation</span></li>
+          </ul>
+        </div>
+        <div class="seq-row">
+          <span class="seq-num">04</span>
+          <div class="seq-name"><h3>Launch</h3><p>Digital presence and global distribution to scale the product.</p></div>
+          <div class="seq-meta"><span>Station 04 / 04</span><span>Output — shipped product</span></div>
+          <ul class="steps">
+            <li><b>11</b><span>Digital presence</span></li>
+            <li><b>12</b><span>Launch &amp; growth</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="method-foot mono"><span>End of sequence / product ready</span><span>Reference imagery only · no fabricated facilities</span></div>
+    </div>
+  </section>
+
+  <section class="band band--dark" id="assurance" aria-labelledby="assurance-title">
+    <div class="wrap">
+      <div class="assurance">
+        <div class="assurance-copy reveal">
+          <div class="section-tag mono"><b>04</b><span class="line" aria-hidden="true"></span><span>Assurance</span></div>
+          <h2 id="assurance-title">Quality is a <em>system.</em></h2>
+          <p>Documented processes, incoming and in-process inspection, and final verification. Certification is a starting condition, not a marketing line.</p>
+          <div class="assurance-stamp"><b>ISO 9001:2015</b><span>Certified quality<br/>management system</span></div>
+        </div>
+        <div class="reveal">
+          <div class="assurance-list">
+            <div class="ass-row"><span class="no">01</span><b>ISO 9001:2015</b><span>Documented quality management system</span></div>
+            <div class="ass-row"><span class="no">02</span><b>TÜV certified</b><span>Third-party product safety verification</span></div>
+            <div class="ass-row"><span class="no">03</span><b>100% inspection</b><span>Incoming, in-process and final checks</span></div>
+            <div class="ass-row"><span class="no">04</span><b>Design for manufacture</b><span>DFM review, tooling and material selection</span></div>
+            <div class="ass-row"><span class="no">05</span><b>Make in India</b><span>Domestic electronics manufacturing</span></div>
+            <div class="ass-row"><span class="no">06</span><b>Make in Kerala</b><span>Regional industrial development initiative</span></div>
+            <div class="ass-row"><span class="no">07</span><b>Export-ready</b><span>Compliance &amp; documentation for 50+ markets</span></div>
+          </div>
+          <div class="ass-foot mono"><span>Certificates available on request</span><span>Palakkad / IN</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--ivory" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-copy reveal">
+          <div class="section-tag mono"><b>05</b><span class="line" aria-hidden="true"></span><span>Enquiries</span></div>
+          <h2 id="contact-title">Start a <em>conversation.</em></h2>
+          <p>Share the product, the stage and the market. Enquiries are reviewed by the engineering team and answered directly.</p>
+          <dl class="contact-details">
+            <div><dt>Email</dt><dd><a href="mailto:info@pixoxiq.com">info@pixoxiq.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+919633507369">+91 96335 07369</a><br/><a href="tel:+917356436944">+91 73564 36944</a></dd></div>
+            <div><dt>Office</dt><dd>Building No. 12/186/I, 12/186/J<br/>Marayamkunnu, Thrithala<br/>Palakkad, Kerala 679552, India</dd></div>
+          </dl>
+        </div>
+
+        <form class="form reveal" onsubmit="event.preventDefault(); this.querySelector('.btn-submit').innerHTML='Enquiry noted — preview only';">
+          <div class="form-top mono"><span>Project enquiry / form 01</span><b>Required fields *</b></div>
+          <div class="form-grid">
+            <div class="f"><label for="c-name">Full name *</label><input id="c-name" type="text" placeholder="Your name" /></div>
+            <div class="f"><label for="c-company">Company</label><input id="c-company" type="text" placeholder="Company" /></div>
+            <div class="f"><label for="c-email">Email *</label><input id="c-email" type="email" placeholder="you@company.com" /></div>
+            <div class="f"><label for="c-phone">Phone</label><input id="c-phone" type="tel" placeholder="+91" /></div>
+            <div class="f full"><label for="c-service">Capability required</label>
+              <select id="c-service">
+                <option>OEM manufacturing</option><option>ODM / full product development</option><option>Industrial design</option><option>Embedded engineering / IoT</option><option>Rapid prototyping</option><option>Compliance testing</option><option>Branding &amp; packaging</option><option>Global export</option><option>Multiple / not sure</option>
+              </select>
+            </div>
+            <div class="f full"><label for="c-brief">Project details *</label><textarea id="c-brief" placeholder="Product, stage, quantities, target markets…"></textarea></div>
+          </div>
+          <div class="form-foot">
+            <p>Design preview — production form posts to the existing enquiry API.</p>
+            <button class="btn-submit" type="submit">Submit enquiry
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="Pixoxiq" />
+        <p>Consumer electronics and product engineering from Kerala, India. In-house R&amp;D, OEM/ODM manufacturing and export-ready production.</p>
+      </div>
+      <div class="foot-col"><h5>Index</h5><a href="#profile">Profile</a><a href="#capabilities">Capabilities</a><a href="#method">Method</a><a href="#assurance">Assurance</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Newsletter</a><a href="#contact">Enquiries</a></div>
+      <div class="foot-col"><h5>Contact</h5><a href="mailto:info@pixoxiq.com">info@pixoxiq.com</a><a href="tel:+919633507369">+91 96335 07369</a><span>Thrithala, Palakkad<br/>Kerala 679552, India</span></div>
+    </div>
+    <div class="wordmark" aria-hidden="true"><div class="letters">PIXOXIQ</div></div>
+    <div class="foot-bottom mono"><span>© 2026 Pixoxiq Innovations Pvt. Ltd.</span><span>Concept C — The Precision Index</span><span>Photography: Unsplash · reference imagery</span></div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector('.menu-btn');
+  const mnav = document.getElementById('mnav');
+  btn.addEventListener('click', () => {
+    const open = mnav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noanim = new URLSearchParams(location.search).has('noanim');
+  if (reduced || noanim) {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '-60px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  }
+</script>
+</body>
+</html>

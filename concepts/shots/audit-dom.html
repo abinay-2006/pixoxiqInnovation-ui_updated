@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>DONE</title>
+<style>
+  body{margin:0;background:#111;color:#0f0;font:12px/1.5 monospace}
+  pre{white-space:pre-wrap;padding:12px}
+  .stage{position:absolute;left:-20000px;top:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<pre id="out">DONE
+[
+ {
+  "p": "atelier.html",
+  "w": 1440,
+  "overflowX": 0,
+  "height": 7731,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 1180,
+  "overflowX": 0,
+  "height": 7032,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 1024,
+  "overflowX": 0,
+  "height": 10565,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 834,
+  "overflowX": 0,
+  "height": 9831,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 768,
+  "overflowX": 0,
+  "height": 9624,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 390,
+  "overflowX": 0,
+  "height": 11082,
+  "issues": []
+ },
+ {
+  "p": "atelier.html",
+  "w": 360,
+  "overflowX": 0,
+  "height": 11229,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 1440,
+  "overflowX": 0,
+  "height": 6164,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 1180,
+  "overflowX": 0,
+  "height": 5562,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 1024,
+  "overflowX": 0,
+  "height": 8112,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 834,
+  "overflowX": 0,
+  "height": 7570,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 768,
+  "overflowX": 0,
+  "height": 7418,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 390,
+  "overflowX": 0,
+  "height": 8621,
+  "issues": []
+ },
+ {
+  "p": "universe.html",
+  "w": 360,
+  "overflowX": 0,
+  "height": 8715,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 1440,
+  "overflowX": 0,
+  "height": 6127,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 1180,
+  "overflowX": 0,
+  "height": 5569,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 1024,
+  "overflowX": 0,
+  "height": 7181,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 834,
+  "overflowX": 0,
+  "height": 6989,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 768,
+  "overflowX": 0,
+  "height": 6986,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 390,
+  "overflowX": 0,
+  "height": 8501,
+  "issues": []
+ },
+ {
+  "p": "precision.html",
+  "w": 360,
+  "overflowX": 0,
+  "height": 8648,
+  "issues": []
+ }
+]</pre>
+<script>
+const cases = [];
+const widths = [1440, 1180, 1024, 834, 768, 390, 360];
+for (const p of ['atelier.html','universe.html','precision.html']) {
+  for (const w of widths) cases.push({p, w});
+}
+const results = [];
+const out = document.getElementById('out');
+const stage = document.getElementById('stage');
+
+function inspect(doc, w, p) {
+  const de = doc.documentElement;
+  const body = doc.body;
+  const overflowX = Math.max(de.scrollWidth, body.scrollWidth) - w;
+  const issues = [];
+  const all = doc.querySelectorAll('body *');
+  for (const el of all) {
+    const tag = el.tagName.toLowerCase();
+    if (['script','style','svg','path','defs','br'].includes(tag)) continue;
+    const cs = doc.defaultView.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.right > w + 1.5 || r.left < -1.5) {
+      issues.push({
+        sel: tag + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0,3).join('.') : ''),
+        l: Math.round(r.left), r: Math.round(r.right), wd: Math.round(r.width)
+      });
+    }
+  }
+  const uniq = [];
+  const seen = new Set();
+  for (const i of issues) {
+    const k = i.sel + '|' + i.l + '|' + i.r;
+    if (!seen.has(k)) { seen.add(k); uniq.push(i); }
+  }
+  return { p, w, overflowX, height: de.scrollHeight, issues: uniq.slice(0, 12) };
+}
+
+async function loadCase(c) {
+  return new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.style.width = c.w + 'px';
+    f.style.height = '900px';
+    f.style.border = '0';
+    f.src = c.p + '?noanim=1';
+    stage.appendChild(f);
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      try {
+        const doc = f.contentDocument;
+        const res = inspect(doc, c.w, c.p);
+        results.push(res);
+        out.textContent = JSON.stringify(results, null, 1);
+      } catch (e) {
+        results.push({p:c.p, w:c.w, error:String(e)});
+        out.textContent = JSON.stringify(results, null, 1);
+      }
+      f.remove();
+      resolve();
+    };
+    f.addEventListener('load', () => setTimeout(finish, 900));
+    setTimeout(finish, 4000);
+  });
+}
+
+(async () => {
+  for (const c of cases) await loadCase(c);
+  out.textContent = 'DONE\n' + JSON.stringify(results, null, 1);
+  document.title = 'DONE';
+})();
+</script>
+
+
+</body></html>

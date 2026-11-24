@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PIXOXIQ concept audit</title>
+<style>
+  body{margin:0;background:#111;color:#0f0;font:12px/1.5 monospace}
+  pre{white-space:pre-wrap;padding:12px}
+  .stage{position:absolute;left:-20000px;top:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<pre id="out">RUNNING</pre>
+<script>
+const cases = [];
+const widths = [1440, 1180, 1024, 834, 768, 390, 360];
+for (const p of ['atelier.html','universe.html','precision.html']) {
+  for (const w of widths) cases.push({p, w});
+}
+const results = [];
+const out = document.getElementById('out');
+const stage = document.getElementById('stage');
+
+function inspect(doc, w, p) {
+  const de = doc.documentElement;
+  const body = doc.body;
+  const overflowX = Math.max(de.scrollWidth, body.scrollWidth) - w;
+  const issues = [];
+  const all = doc.querySelectorAll('body *');
+  for (const el of all) {
+    const tag = el.tagName.toLowerCase();
+    if (['script','style','svg','path','defs','br'].includes(tag)) continue;
+    const cs = doc.defaultView.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.right > w + 1.5 || r.left < -1.5) {
+      issues.push({
+        sel: tag + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0,3).join('.') : ''),
+        l: Math.round(r.left), r: Math.round(r.right), wd: Math.round(r.width)
+      });
+    }
+  }
+  const uniq = [];
+  const seen = new Set();
+  for (const i of issues) {
+    const k = i.sel + '|' + i.l + '|' + i.r;
+    if (!seen.has(k)) { seen.add(k); uniq.push(i); }
+  }
+  return { p, w, overflowX, height: de.scrollHeight, issues: uniq.slice(0, 12) };
+}
+
+async function loadCase(c) {
+  return new Promise((resolve) => {
+    const f = document.createElement('iframe');
+    f.style.width = c.w + 'px';
+    f.style.height = '900px';
+    f.style.border = '0';
+    f.src = c.p + '?noanim=1';
+    stage.appendChild(f);
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      try {
+        const doc = f.contentDocument;
+        const res = inspect(doc, c.w, c.p);
+        results.push(res);
+        out.textContent = JSON.stringify(results, null, 1);
+      } catch (e) {
+        results.push({p:c.p, w:c.w, error:String(e)});
+        out.textContent = JSON.stringify(results, null, 1);
+      }
+      f.remove();
+      resolve();
+    };
+    f.addEventListener('load', () => setTimeout(finish, 900));
+    setTimeout(finish, 4000);
+  });
+}
+
+(async () => {
+  for (const c of cases) await loadCase(c);
+  out.textContent = 'DONE\n' + JSON.stringify(results, null, 1);
+  document.title = 'DONE';
+})();
+</script>
+</body>
+</html>
